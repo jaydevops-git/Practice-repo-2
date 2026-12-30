@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+*.md
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
