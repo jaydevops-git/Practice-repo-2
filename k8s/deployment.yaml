@@ -1,21 +1,35 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: my-app
+  name: practice-app
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: my-app
+      app: practice-app
   template:
     metadata:
       labels:
-        app: my-app
+        app: practice-app
     spec:
+      # Include imagePullSecrets ONLY if you used Option B above
       imagePullSecrets:
-        - name: ecr-secret
+      - name: ecr-secret
       containers:
-        - name: my-app
-          image: https://amazonaws.com<your-repo-name>:<tag>
-          ports:
-            - containerPort: 80
+      - name: practice-app
+        image: 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:#1
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: practice-app-service
+spec:
+  type: NodePort
+  selector:
+    app: practice-app
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080
