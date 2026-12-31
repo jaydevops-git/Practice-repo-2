@@ -12,12 +12,11 @@ spec:
       labels:
         app: practice-app
     spec:
-      # Include imagePullSecrets ONLY if you used Option B above
       imagePullSecrets:
       - name: ecr-secret
       containers:
       - name: practice-app
-        image: 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:#1
+        image: https://amazonaws.com
         ports:
         - containerPort: 80
 ---
