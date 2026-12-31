@@ -40,3 +40,27 @@ jobs:
       run: |
         docker tag practice-repo-02:latest 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:${{ github.run_number }}
         docker push 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:${{ github.run_number }}
+
+
+  deploy:
+    needs: build # Check that this matches your first job's ID
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Configure kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG }}" | base64 --decode > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Deploy to K3s
+        run: |
+          sed -i "s|practice-repo-02:.*|practice-repo-02:${{ github.run_number }}|g" deployment.yaml
+          kubectl apply -f deployment.yaml
+          kubectl rollout status deployment/practice-app
+
