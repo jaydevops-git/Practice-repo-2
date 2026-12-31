@@ -43,7 +43,7 @@ jobs:
 
 
   deploy:
-    needs: build # Check that this matches your first job's ID
+    needs: build-and-push # Check that this matches your first job's ID
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
