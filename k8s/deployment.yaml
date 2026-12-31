@@ -16,7 +16,7 @@ spec:
       - name: ecr-secret
     containers:
       - name: practice-app
-        image: https://amazonaws.com
+        image: 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:10
         ports:
         - containerPort: 80
 
