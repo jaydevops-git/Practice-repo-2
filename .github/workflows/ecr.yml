@@ -60,8 +60,8 @@ jobs:
 
       - name: Deploy to K3s
         run: |
-          sed -i "s|practice-repo-02:.*|practice-repo-02:${{ github.run_number }}|g" k8s/deployment.yaml
-          kubectl apply -f k8s/deployment.yaml
+          sed -i "s|practice-repo-02:.*|practice-repo-02:${{ github.run_number }}|g" deployment.yaml
+          kubectl apply -f deployment.yaml
           kubectl rollout status deployment/practice-app
 
 
