@@ -34,9 +34,9 @@ jobs:
 
     - name: Docker build 
       run: |
-        docker build -t practice-repo .
+        docker build -t practice-repo-02 .
 
     - name: Docker push
       run: |
-        docker tag practice-repo:latest 678080238090.dkr.ecr.eu-north-1.amazonaws.com/practice-repo:latest
-        docker push 678080238090.dkr.ecr.eu-north-1.amazonaws.com/practice-repo:latest
+        docker tag practice-repo-02:latest 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:latest
+        docker push 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:latest
