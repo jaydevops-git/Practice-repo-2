@@ -1,21 +1,21 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: practice-web
+  name: my-app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
-      app: practice-web
+      app: my-app
   template:
     metadata:
       labels:
-        app: practice-web
+        app: my-app
     spec:
       imagePullSecrets:
-        - name: ecr-creds
+        - name: ecr-secret
       containers:
-        - name: web
-          image: 678080238090.dkr.ecr.eu-north-1.amazonaws.com/practice-repo:REPLACE_WITH_SHA
+        - name: my-app
+          image: https://amazonaws.com<your-repo-name>:<tag>
           ports:
             - containerPort: 80
