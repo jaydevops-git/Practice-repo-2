@@ -38,5 +38,5 @@ jobs:
 
     - name: Docker push
       run: |
-        docker tag practice-repo-02:latest 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:latest
-        docker push 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:latest
+        docker tag practice-repo-02:latest 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:${{ github.run_number }}
+        docker push 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:${{ github.run_number }}
