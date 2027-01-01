@@ -13,12 +13,12 @@ spec:
         app: practice-app
     spec:
       imagePullSecrets:
-      - name: ecr-secret
-    containers:
-      - name: practice-app
-        image: 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:10
-        ports:
-        - containerPort: 80
+        - name: ecr-secret
+      containers:
+        - name: practice-app
+          image: 303102153568.dkr.ecr.us-east-2.amazonaws.com/practice-repo-02:latest
+          ports:
+            - containerPort: 80
 
 ---
 apiVersion: v1
